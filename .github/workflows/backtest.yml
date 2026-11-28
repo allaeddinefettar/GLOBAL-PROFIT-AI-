@@ -1,0 +1,45 @@
+name: TITAN Backtest
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+
+      - name: Run backtest
+        run: |
+          python backtest.py
+
+      - name: Save report
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -f backtest_report.txt ]; then
+            git add -f backtest_report.txt
+          fi
+          if ! git diff --cached --quiet; then
+            git commit -m "Add backtest report"
+            git pull --rebase origin main || true
+            git push
+          else
+            echo "No report to save"
+          fi
