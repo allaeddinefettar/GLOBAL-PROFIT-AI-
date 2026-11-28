@@ -6,7 +6,7 @@ import os
 import time
 from datetime import datetime, timezone
 
-# GLOBAL PROFIT AI TITAN V4
+# GLOBAL PROFIT AI TITAN V4 - DIAGNOSTIC EDITION
 # Kraken Spot | Paper Trading Only | Multi-timeframe scanner
 # One scan per GitHub Actions run. No API keys required.
 
@@ -111,6 +111,7 @@ def load_state():
     positions = loaded_positions
     daily_profit = loaded_daily_profit
     daily_date = loaded_daily_date
+
     logging.info(
         "Restored Kraken V4 paper account: cash %.2f, open positions %d",
         balance, len(positions)
@@ -142,16 +143,21 @@ def ema(values, period):
 def rsi(values, period=14):
     if len(values) < period + 1:
         return None
+
     changes = [values[i] - values[i - 1] for i in range(1, len(values))]
     gains = [max(x, 0.0) for x in changes]
     losses = [max(-x, 0.0) for x in changes]
+
     avg_gain = sum(gains[:period]) / period
     avg_loss = sum(losses[:period]) / period
+
     for i in range(period, len(gains)):
         avg_gain = ((period - 1) * avg_gain + gains[i]) / period
         avg_loss = ((period - 1) * avg_loss + losses[i]) / period
+
     if avg_loss == 0:
         return 100.0 if avg_gain > 0 else 50.0
+
     rs = avg_gain / avg_loss
     return 100.0 - (100.0 / (1.0 + rs))
 
@@ -159,10 +165,16 @@ def rsi(values, period=14):
 def atr(candles, period=14):
     if len(candles) < period + 1:
         return None
+
     ranges = []
     for i in range(1, len(candles)):
-        high, low, prev_close = candles[i][2], candles[i][3], candles[i - 1][4]
-        ranges.append(max(high - low, abs(high - prev_close), abs(low - prev_close)))
+        high = candles[i][2]
+        low = candles[i][3]
+        prev_close = candles[i - 1][4]
+        ranges.append(
+            max(high - low, abs(high - prev_close), abs(low - prev_close))
+        )
+
     return sum(ranges[-period:]) / period
 
 
@@ -170,70 +182,127 @@ def timeframe_trend(candles):
     closed = candles[:-1]
     if len(closed) < 30:
         return None
+
     closes = [c[4] for c in closed]
-    fast, slow = ema(closes, 9), ema(closes, 21)
+    fast = ema(closes, 9)
+    slow = ema(closes, 21)
+
     if fast is None or slow is None:
         return None
+
     return fast > slow and closes[-1] > fast
 
 
+# -------------------- ENTRY DIAGNOSTICS -------------------
+
 def analyze_entry(candles, trend_5m, trend_15m):
-    if len(candles) < 40 or trend_5m is None or trend_15m is None:
-        return None
+    if len(candles) < 40:
+        return {
+            "tradable": False,
+            "score": 0,
+            "reasons": [],
+            "rejections": ["NOT ENOUGH 1M CANDLES"],
+        }
 
     closed = candles[:-1]
     closes = [c[4] for c in closed]
     volumes = [c[5] for c in closed]
+
     price = closes[-1]
-    fast, slow = ema(closes, 9), ema(closes, 21)
+    fast = ema(closes, 9)
+    slow = ema(closes, 21)
     strength = rsi(closes)
     volatility = atr(closed)
 
     if any(x is None for x in (fast, slow, strength, volatility)):
-        return None
+        return {
+            "tradable": False,
+            "score": 0,
+            "reasons": [],
+            "rejections": ["INDICATOR DATA MISSING"],
+        }
+
     if price <= 0 or volatility <= 0:
-        return None
+        return {
+            "tradable": False,
+            "score": 0,
+            "reasons": [],
+            "rejections": ["INVALID PRICE OR ATR"],
+        }
 
     avg_volume = sum(volumes[-21:-1]) / 20
     volume_ratio = volumes[-1] / avg_volume if avg_volume > 0 else 0.0
     prior_high = max(c[2] for c in closed[-21:-1])
     atr_pct = (volatility / price) * 100.0
 
-    score, reasons = 0, []
+    score = 0
+    reasons = []
+    rejections = []
+
     if fast > slow and price > fast:
         score += 1
         reasons.append("1M UPTREND")
+    else:
+        rejections.append("1M TREND NOT BULLISH")
+
     if 50 <= strength <= 68:
         score += 1
         reasons.append("RSI MOMENTUM")
+    else:
+        rejections.append(f"RSI OUTSIDE RANGE: {strength:.1f}")
+
     if volume_ratio >= 1.3:
         score += 1
         reasons.append("VOLUME SURGE")
+    else:
+        rejections.append(f"LOW VOLUME: x{volume_ratio:.2f}")
+
     if price > prior_high:
         score += 1
         reasons.append("BREAKOUT")
-    if trend_5m:
+    else:
+        rejections.append("NO BREAKOUT")
+
+    if trend_5m is True:
         score += 1
         reasons.append("5M CONFIRM")
-    if trend_15m:
+    else:
+        rejections.append(f"5M TREND NOT CONFIRMED: {trend_5m}")
+
+    if trend_15m is True:
         score += 1
         reasons.append("15M CONFIRM")
+    else:
+        rejections.append(f"15M TREND NOT CONFIRMED: {trend_15m}")
 
-    if not (
+    if atr_pct < CONFIG["minimum_atr_percent"]:
+        rejections.append(f"ATR TOO LOW: {atr_pct:.3f}%")
+    elif atr_pct > CONFIG["maximum_atr_percent"]:
+        rejections.append(f"ATR TOO HIGH: {atr_pct:.3f}%")
+
+    atr_valid = (
         CONFIG["minimum_atr_percent"]
         <= atr_pct
         <= CONFIG["maximum_atr_percent"]
-    ):
-        return None
+    )
+
+    if score < CONFIG["minimum_score"]:
+        rejections.append(
+            f"SCORE TOO LOW: {score}/6, need {CONFIG['minimum_score']}"
+        )
+
+    tradable = score >= CONFIG["minimum_score"] and atr_valid
 
     return {
-        "price": price,
-        "atr": volatility,
-        "atr_percent": atr_pct,
-        "rsi": strength,
-        "volume_ratio": volume_ratio,
+        "tradable": tradable,
+        "price": float(price),
+        "atr": float(volatility),
+        "atr_percent": float(atr_pct),
+        "rsi": float(strength),
+        "volume_ratio": float(volume_ratio),
         "score": score,
         "reasons": reasons,
+        "rejections": rejections,
         "candle_time": int(closed[-1][0]),
         "candle_high": float(closed[-1][2]),
         "candle_low": float(closed[-1][3]),
@@ -244,6 +313,7 @@ def analyze_entry(candles, trend_5m, trend_15m):
 
 async def get_symbols(exchange):
     global cached_symbols, last_symbol_refresh
+
     now = time.time()
     if cached_symbols and now - last_symbol_refresh < CONFIG["refresh_symbols_seconds"]:
         return cached_symbols
@@ -266,6 +336,7 @@ async def get_symbols(exchange):
         quote_volume = ticker.get("quoteVolume")
         if quote_volume is None:
             continue
+
         try:
             quote_volume = float(quote_volume)
         except (TypeError, ValueError):
@@ -282,11 +353,13 @@ async def get_symbols(exchange):
         "Kraken: selected %d liquid %s spot pairs",
         len(cached_symbols), CONFIG["quote"]
     )
+
     if not cached_symbols:
         logging.warning(
-            "No Kraken spot pairs passed the quote/volume filters. "
+            "No Kraken spot pairs passed quote/volume filters. "
             "Check available USDT markets and volume threshold."
         )
+
     return cached_symbols
 
 
@@ -313,21 +386,8 @@ async def analyze_symbol(exchange, symbol):
 
         closed = one[:-1]
         if len(closed) < 2:
+            logging.warning("INSUFFICIENT CLOSED CANDLES %s", symbol)
             return None
-
-        latest = closed[-1]
-        if result is None:
-            result = {
-                "price": float(latest[4]),
-                "atr": None,
-                "candle_time": int(latest[0]),
-                "candle_high": float(latest[2]),
-                "candle_low": float(latest[3]),
-                "score": 0,
-                "rsi": 0.0,
-                "volume_ratio": 0.0,
-                "reasons": [],
-            }
 
         result["closed_candles"] = [
             {
@@ -338,7 +398,34 @@ async def analyze_symbol(exchange, symbol):
             }
             for c in closed
         ]
+
         result["symbol"] = symbol
+        result["trend_5m"] = trend5
+        result["trend_15m"] = trend15
+
+        logging.info(
+            "DIAGNOSTIC %s | SCORE %d/6 | RSI %s | VOLUME x%s | "
+            "ATR %s%% | 5M %s | 15M %s",
+            symbol,
+            result.get("score", 0),
+            f"{result['rsi']:.1f}" if result.get("rsi") is not None else "N/A",
+            f"{result['volume_ratio']:.2f}" if result.get("volume_ratio") is not None else "N/A",
+            f"{result['atr_percent']:.3f}" if result.get("atr_percent") is not None else "N/A",
+            trend5,
+            trend15,
+        )
+
+        if result.get("tradable") is True:
+            logging.info(
+                "ENTRY CANDIDATE %s | %s",
+                symbol, ", ".join(result.get("reasons", []))
+            )
+        else:
+            logging.info(
+                "ENTRY REJECTED %s | %s",
+                symbol, " ; ".join(result.get("rejections", ["UNKNOWN REASON"]))
+            )
+
         return result
 
     except Exception as exc:
@@ -375,6 +462,7 @@ def open_paper_trade(signal):
         balance / (1 + CONFIG["fee_percent"] / 100)
     )
     if amount < 5:
+        logging.warning("PAPER BUY SKIPPED %s | insufficient cash", symbol)
         return False
 
     fee = amount * CONFIG["fee_percent"] / 100
@@ -383,7 +471,9 @@ def open_paper_trade(signal):
 
     stop = execution - CONFIG["stop_atr"] * volatility
     target = execution + CONFIG["target_atr"] * volatility
+
     if stop <= 0 or target <= execution:
+        logging.warning("PAPER BUY SKIPPED %s | invalid stop/target", symbol)
         return False
 
     positions[symbol] = {
@@ -492,10 +582,12 @@ def check_positions(signals):
 
 
 def estimate_equity(signals):
-    prices = {s["symbol"]: s["price"] for s in signals}
+    prices = {s["symbol"]: s["price"] for s in signals if s.get("price") is not None}
     equity = balance
+
     for symbol, p in positions.items():
         equity += p["quantity"] * prices.get(symbol, p["entry"])
+
     return equity
 
 
@@ -506,6 +598,7 @@ async def scan_market(exchange):
 
     symbols = await get_symbols(exchange)
     symbols = list(dict.fromkeys(symbols + list(positions.keys())))
+
     logging.info("Scanning %d Kraken pairs", len(symbols))
 
     if not symbols:
@@ -516,8 +609,8 @@ async def scan_market(exchange):
         *(analyze_symbol(exchange, symbol) for symbol in symbols),
         return_exceptions=True,
     )
-    signals = [x for x in results if isinstance(x, dict)]
 
+    signals = [x for x in results if isinstance(x, dict)]
     check_positions(signals)
 
     if daily_profit <= -CONFIG["max_daily_loss"]:
@@ -526,9 +619,16 @@ async def scan_market(exchange):
         return
 
     opportunities = sorted(
-        (s for s in signals if s["score"] >= CONFIG["minimum_score"]),
-        key=lambda x: (x["score"], x["volume_ratio"]),
+        (s for s in signals if s.get("tradable") is True),
+        key=lambda x: (x.get("score", 0), x.get("volume_ratio", 0)),
         reverse=True,
+    )
+
+    logging.info(
+        "SCAN DIAGNOSTICS | PAIRS %d | CANDIDATES %d | REJECTED %d",
+        len(signals),
+        len(opportunities),
+        len(signals) - len(opportunities),
     )
 
     for signal in opportunities:
@@ -539,8 +639,11 @@ async def scan_market(exchange):
 
         logging.info(
             "SIGNAL %s | score %d/6 | RSI %.1f | volume x%.2f | %s",
-            signal["symbol"], signal["score"], signal["rsi"],
-            signal["volume_ratio"], ", ".join(signal["reasons"])
+            signal["symbol"],
+            signal["score"],
+            signal.get("rsi", 0),
+            signal.get("volume_ratio", 0),
+            ", ".join(signal.get("reasons", [])),
         )
         open_paper_trade(signal)
 
