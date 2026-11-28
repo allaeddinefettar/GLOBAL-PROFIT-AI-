@@ -8,6 +8,12 @@ Replays the exact V4 entry/exit rules on historical candles:
   (stop first if both levels touched in the same candle)
 - compares against RANDOM entries using the same exit rules, to test for real edge
 
+V4.1 changes (based on the first backtest):
+- stablecoins / fiat pairs excluded (they cannot move enough to beat costs)
+- minimum ATR is cost-aware: the target distance must be at least
+  "cost_multiple" times the round-trip cost (fees + slippage)
+- tested with two fee levels: 0.10% (optimistic) and 0.25% (closer to Kraken retail)
+
 Kraken only returns the latest 720 candles per timeframe, so each preset
 covers a limited period (1m ~12h, 5m ~2.5 days, 15m ~7.5 days).
 """
@@ -36,6 +42,13 @@ CONFIG = {
     "minimum_atr_percent": 0.08,
     "maximum_atr_percent": 3.0,
     "random_seeds": 10,
+    "cost_multiple": 3.0,
+    "fee_scenarios": [0.10, 0.25],
+    "exclude_bases": [
+        "USDC", "USDG", "DAI", "PYUSD", "TUSD", "USDD", "FDUSD", "USD1",
+        "USDE", "EURT", "EURC", "EUR", "GBP", "AUD", "CAD", "CHF", "JPY",
+        "USDQ", "RLUSD", "USDR", "AUSD", "USDT",
+    ],
 }
 
 # (entry timeframe, [two confirmation timeframes])
@@ -158,7 +171,7 @@ def build_features(candles_by_tf, entry_tf, conf_tfs):
             "atr": vol,
             "score": score,
             "volume_ratio": volume_ratio,
-            "atr_ok": CONFIG["minimum_atr_percent"] <= atr_pct <= CONFIG["maximum_atr_percent"],
+            "atr_pct": atr_pct,
         }
     return feats
 
@@ -280,6 +293,8 @@ def pick_symbols(exchange):
         base = m.get("base") or ""
         if any(base.endswith(x) for x in ("UP", "DOWN", "BULL", "BEAR")):
             continue
+        if base.upper() in CONFIG["exclude_bases"]:
+            continue
         qv = (tickers.get(symbol) or {}).get("quoteVolume")
         try:
             qv = float(qv)
@@ -308,6 +323,17 @@ def fetch_all(exchange, symbols, tfs):
 
 # ------------------------- REPORT -----------------------------
 
+def min_atr_percent():
+    cfg = CONFIG
+    round_trip = 2 * cfg["fee_percent"] + 2 * cfg["slippage_percent"]
+    needed = cfg["cost_multiple"] * round_trip / cfg["target_atr"]
+    return max(cfg["minimum_atr_percent"], needed)
+
+
+def atr_ok(f):
+    return min_atr_percent() <= f["atr_pct"] <= CONFIG["maximum_atr_percent"]
+
+
 def fmt(x):
     return "inf" if x == float("inf") else f"{x:.2f}"
 
@@ -323,20 +349,21 @@ def run_preset(data, entry_tf, conf_tfs):
         feats[sym] = build_features(by_tf, entry_tf, conf_tfs)
 
     out("=" * 54)
-    out(f"PRESET: entry {entry_tf} | confirm {', '.join(conf_tfs)}")
+    out(f"PRESET: entry {entry_tf} | confirm {', '.join(conf_tfs)} | "
+        f"fee {CONFIG['fee_percent']}% | min ATR {min_atr_percent():.2f}%")
     if not cmap:
         out("No data for this preset.")
         return
     days = (max(b for _, b in spans) - min(a for a, _ in spans)) / 86_400_000
     out(f"Pairs: {len(cmap)} | Period covered: ~{days:.1f} days")
 
-    qual = lambda f: f["atr_ok"] and f["score"] >= CONFIG["minimum_score"]
+    qual = lambda f: atr_ok(f) and f["score"] >= CONFIG["minimum_score"]
     real = summarize(simulate(feats, cmap, ems, qual))
 
     ok = sig = 0
     for fm in feats.values():
         for f in fm.values():
-            if f["atr_ok"]:
+            if atr_ok(f):
                 ok += 1
                 if f["score"] >= CONFIG["minimum_score"]:
                     sig += 1
@@ -352,7 +379,7 @@ def run_preset(data, entry_tf, conf_tfs):
     rand_totals = []
     for seed in range(CONFIG["random_seeds"]):
         rng = random.Random(seed)
-        rq = lambda f, rng=rng: f["atr_ok"] and rng.random() < p
+        rq = lambda f, rng=rng: atr_ok(f) and rng.random() < p
         rand_totals.append(summarize(simulate(feats, cmap, ems, rq, rng))["total"])
     rmean = statistics.mean(rand_totals)
     out(f"RANDOM entries, same exits ({CONFIG['random_seeds']} runs): "
@@ -372,15 +399,17 @@ def run_preset(data, entry_tf, conf_tfs):
 def main():
     exchange = ccxt.kraken({"enableRateLimit": True, "timeout": 30000})
     symbols = pick_symbols(exchange)
-    out(f"TITAN V4 BACKTEST | {datetime.now(timezone.utc).isoformat(timespec='seconds')}")
+    out(f"TITAN V4.1 BACKTEST | {datetime.now(timezone.utc).isoformat(timespec='seconds')}")
     out(f"Pairs tested ({len(symbols)}): {', '.join(symbols)}")
-    out(f"Fee {CONFIG['fee_percent']}% per side | Slippage {CONFIG['slippage_percent']}%")
+    out(f"Fee scenarios {CONFIG['fee_scenarios']}% per side | Slippage {CONFIG['slippage_percent']}%")
 
     tfs = sorted({tf for e, c in PRESETS for tf in [e] + c}, key=TF_MS.get)
     data = fetch_all(exchange, symbols, tfs)
 
-    for entry_tf, conf_tfs in PRESETS:
-        run_preset(data, entry_tf, conf_tfs)
+    for fee in CONFIG["fee_scenarios"]:
+        CONFIG["fee_percent"] = fee
+        for entry_tf, conf_tfs in PRESETS:
+            run_preset(data, entry_tf, conf_tfs)
 
     out("=" * 54)
     out("Note: Kraken gives only 720 candles per timeframe, so results come")
