@@ -1,9 +1,10 @@
+
 name: GLOBAL PROFIT AI TITAN
 
 on:
   workflow_dispatch:
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: "*/5 * * * *"
 
 permissions:
   contents: write
@@ -50,7 +51,7 @@ jobs:
 
           if ! git diff --cached --quiet; then
             git commit -m "Update TITAN Kraken paper state"
-            git pull --rebase origin main || true
+            git pull --rebase origin main
             git push
           else
             echo "No paper trading files to update"
