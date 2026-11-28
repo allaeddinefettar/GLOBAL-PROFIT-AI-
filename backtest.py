@@ -8,6 +8,9 @@ Replays the exact V4 entry/exit rules on historical candles:
   (stop first if both levels touched in the same candle)
 - compares against RANDOM entries using the same exit rules, to test for real edge
 
+V4.2: presets now 15m / 1h / 4h entry (longer history: ~7.5 / 30 / 120 days),
+max ATR raised to 6% for the slower timeframes.
+
 V4.1 changes (based on the first backtest):
 - stablecoins / fiat pairs excluded (they cannot move enough to beat costs)
 - minimum ATR is cost-aware: the target distance must be at least
@@ -40,7 +43,7 @@ CONFIG = {
     "target_atr": 2.2,
     "max_daily_loss": 20.0,
     "minimum_atr_percent": 0.08,
-    "maximum_atr_percent": 3.0,
+    "maximum_atr_percent": 6.0,
     "random_seeds": 10,
     "cost_multiple": 3.0,
     "fee_scenarios": [0.10, 0.25],
@@ -53,14 +56,15 @@ CONFIG = {
 
 # (entry timeframe, [two confirmation timeframes])
 PRESETS = [
-    ("1m", ["5m", "15m"]),    # exact V4 setup, only ~12 hours of data
-    ("5m", ["15m", "1h"]),    # ~2.5 days
     ("15m", ["1h", "4h"]),    # ~7.5 days
+    ("1h", ["4h", "1d"]),     # ~30 days
+    ("4h", ["1d", "1w"]),     # ~120 days
 ]
 
 TF_MS = {
     "1m": 60_000, "5m": 300_000, "15m": 900_000,
     "1h": 3_600_000, "4h": 14_400_000,
+    "1d": 86_400_000, "1w": 604_800_000,
 }
 
 REPORT = []
@@ -399,7 +403,7 @@ def run_preset(data, entry_tf, conf_tfs):
 def main():
     exchange = ccxt.kraken({"enableRateLimit": True, "timeout": 30000})
     symbols = pick_symbols(exchange)
-    out(f"TITAN V4.1 BACKTEST | {datetime.now(timezone.utc).isoformat(timespec='seconds')}")
+    out(f"TITAN V4.2 BACKTEST | {datetime.now(timezone.utc).isoformat(timespec='seconds')}")
     out(f"Pairs tested ({len(symbols)}): {', '.join(symbols)}")
     out(f"Fee scenarios {CONFIG['fee_scenarios']}% per side | Slippage {CONFIG['slippage_percent']}%")
 
