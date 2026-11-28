@@ -1,0 +1,36 @@
+TITAN V4 BACKTEST | 2026-11-28T15:57:19+00:00
+Pairs tested (12): USDC/USDT, BTC/USDT, XMR/USDT, SOFID/USDT, XRP/USDT, ETH/USDT, SOL/USDT, USDG/USDT, DAI/USDT, LTC/USDT, ADA/USDT, TRUMP/USDT
+Fee 0.1% per side | Slippage 0.05%
+======================================================
+PRESET: entry 1m | confirm 5m, 15m
+Pairs: 12 | Period covered: ~0.5 days
+Signals (score>=4): 131 of 1235 candles
+Closed trades: 42 | Win rate: 33.3%
+Total PnL: -2.48 USDT | Avg/trade: -0.059
+Profit factor: 0.37 | Max drawdown: 0.25%
+Avg holding: 5.2 candles | Still open: 0 (unrealized +0.00)
+RANDOM entries, same exits (10 runs): mean -6.41, range -8.01 to -4.64
+Verdict: NEGATIVE. No edge shown after fees.
+======================================================
+PRESET: entry 5m | confirm 15m, 1h
+Pairs: 12 | Period covered: ~2.5 days
+Signals (score>=4): 886 of 4935 candles
+Closed trades: 203 | Win rate: 26.6%
+Total PnL: -14.56 USDT | Avg/trade: -0.072
+Profit factor: 0.21 | Max drawdown: 1.47%
+Avg holding: 4.9 candles | Still open: 3 (unrealized -0.26)
+RANDOM entries, same exits (10 runs): mean -18.04, range -24.23 to -14.80
+Verdict: NEGATIVE. No edge shown after fees.
+======================================================
+PRESET: entry 15m | confirm 1h, 4h
+Pairs: 12 | Period covered: ~7.5 days
+Signals (score>=4): 734 of 5539 candles
+Closed trades: 159 | Win rate: 28.9%
+Total PnL: -17.27 USDT | Avg/trade: -0.109
+Profit factor: 0.33 | Max drawdown: 1.78%
+Avg holding: 7.2 candles | Still open: 1 (unrealized -0.42)
+RANDOM entries, same exits (10 runs): mean -17.51, range -21.35 to -14.12
+Verdict: NEGATIVE. No edge shown after fees.
+======================================================
+Note: Kraken gives only 720 candles per timeframe, so results come
+from a short window. Treat them as a first filter, not proof.
