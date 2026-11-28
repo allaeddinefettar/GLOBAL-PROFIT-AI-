@@ -1,36 +1,66 @@
-TITAN V4 BACKTEST | 2026-11-28T15:57:19+00:00
-Pairs tested (12): USDC/USDT, BTC/USDT, XMR/USDT, SOFID/USDT, XRP/USDT, ETH/USDT, SOL/USDT, USDG/USDT, DAI/USDT, LTC/USDT, ADA/USDT, TRUMP/USDT
-Fee 0.1% per side | Slippage 0.05%
+TITAN V4.1 BACKTEST | 2026-11-28T16:06:45+00:00
+Pairs tested (9): BTC/USDT, XMR/USDT, SOFID/USDT, XRP/USDT, ETH/USDT, SOL/USDT, LTC/USDT, ADA/USDT, TRUMP/USDT
+Fee scenarios [0.1, 0.25]% per side | Slippage 0.05%
 ======================================================
-PRESET: entry 1m | confirm 5m, 15m
-Pairs: 12 | Period covered: ~0.5 days
-Signals (score>=4): 131 of 1235 candles
-Closed trades: 42 | Win rate: 33.3%
-Total PnL: -2.48 USDT | Avg/trade: -0.059
-Profit factor: 0.37 | Max drawdown: 0.25%
-Avg holding: 5.2 candles | Still open: 0 (unrealized +0.00)
-RANDOM entries, same exits (10 runs): mean -6.41, range -8.01 to -4.64
+PRESET: entry 1m | confirm 5m, 15m | fee 0.1% | min ATR 0.41%
+Pairs: 9 | Period covered: ~0.5 days
+Signals (score>=4): 17 of 133 candles
+Closed trades: 7 | Win rate: 57.1%
+Total PnL: +0.12 USDT | Avg/trade: +0.018
+Profit factor: 1.17 | Max drawdown: 0.05%
+Avg holding: 10.9 candles | Still open: 0 (unrealized +0.00)
+RANDOM entries, same exits (10 runs): mean -1.48, range -2.70 to -0.79
+Verdict: TOO FEW TRADES to conclude anything.
+======================================================
+PRESET: entry 5m | confirm 15m, 1h | fee 0.1% | min ATR 0.41%
+Pairs: 9 | Period covered: ~2.5 days
+Signals (score>=4): 54 of 762 candles
+Closed trades: 28 | Win rate: 32.1%
+Total PnL: -2.59 USDT | Avg/trade: -0.092
+Profit factor: 0.49 | Max drawdown: 0.33%
+Avg holding: 4.6 candles | Still open: 0 (unrealized +0.00)
+RANDOM entries, same exits (10 runs): mean -4.00, range -7.30 to -1.62
+Verdict: TOO FEW TRADES to conclude anything.
+======================================================
+PRESET: entry 15m | confirm 1h, 4h | fee 0.1% | min ATR 0.41%
+Pairs: 9 | Period covered: ~7.5 days
+Signals (score>=4): 281 of 2205 candles
+Closed trades: 83 | Win rate: 31.3%
+Total PnL: -9.86 USDT | Avg/trade: -0.119
+Profit factor: 0.41 | Max drawdown: 1.12%
+Avg holding: 9.4 candles | Still open: 1 (unrealized -0.36)
+RANDOM entries, same exits (10 runs): mean -13.11, range -16.62 to -9.48
 Verdict: NEGATIVE. No edge shown after fees.
 ======================================================
-PRESET: entry 5m | confirm 15m, 1h
-Pairs: 12 | Period covered: ~2.5 days
-Signals (score>=4): 886 of 4935 candles
-Closed trades: 203 | Win rate: 26.6%
-Total PnL: -14.56 USDT | Avg/trade: -0.072
-Profit factor: 0.21 | Max drawdown: 1.47%
-Avg holding: 4.9 candles | Still open: 3 (unrealized -0.26)
-RANDOM entries, same exits (10 runs): mean -18.04, range -24.23 to -14.80
-Verdict: NEGATIVE. No edge shown after fees.
+PRESET: entry 1m | confirm 5m, 15m | fee 0.25% | min ATR 0.82%
+Pairs: 9 | Period covered: ~0.5 days
+Signals (score>=4): 0 of 7 candles
+Closed trades: 0 | Win rate: 0.0%
+Total PnL: +0.00 USDT | Avg/trade: +0.000
+Profit factor: 0.00 | Max drawdown: 0.00%
+Avg holding: 0.0 candles | Still open: 0 (unrealized +0.00)
+RANDOM entries, same exits (10 runs): mean +0.00, range +0.00 to +0.00
+Verdict: TOO FEW TRADES to conclude anything.
 ======================================================
-PRESET: entry 15m | confirm 1h, 4h
-Pairs: 12 | Period covered: ~7.5 days
-Signals (score>=4): 734 of 5539 candles
-Closed trades: 159 | Win rate: 28.9%
-Total PnL: -17.27 USDT | Avg/trade: -0.109
-Profit factor: 0.33 | Max drawdown: 1.78%
-Avg holding: 7.2 candles | Still open: 1 (unrealized -0.42)
-RANDOM entries, same exits (10 runs): mean -17.51, range -21.35 to -14.12
-Verdict: NEGATIVE. No edge shown after fees.
+PRESET: entry 5m | confirm 15m, 1h | fee 0.25% | min ATR 0.82%
+Pairs: 9 | Period covered: ~2.5 days
+Signals (score>=4): 9 of 184 candles
+Closed trades: 3 | Win rate: 33.3%
+Total PnL: -0.51 USDT | Avg/trade: -0.170
+Profit factor: 0.47 | Max drawdown: 0.05%
+Avg holding: 7.0 candles | Still open: 0 (unrealized +0.00)
+RANDOM entries, same exits (10 runs): mean -1.21, range -3.14 to +0.66
+Verdict: TOO FEW TRADES to conclude anything.
+======================================================
+PRESET: entry 15m | confirm 1h, 4h | fee 0.25% | min ATR 0.82%
+Pairs: 9 | Period covered: ~7.5 days
+Signals (score>=4): 38 of 499 candles
+Closed trades: 18 | Win rate: 33.3%
+Total PnL: -4.17 USDT | Avg/trade: -0.232
+Profit factor: 0.37 | Max drawdown: 0.56%
+Avg holding: 9.7 candles | Still open: 1 (unrealized -0.44)
+RANDOM entries, same exits (10 runs): mean -6.11, range -9.48 to -3.58
+Verdict: TOO FEW TRADES to conclude anything.
 ======================================================
 Note: Kraken gives only 720 candles per timeframe, so results come
 from a short window. Treat them as a first filter, not proof.
