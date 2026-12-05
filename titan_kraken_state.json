@@ -1,8 +1,31 @@
 {
   "version": 4,
   "exchange": "kraken",
-  "balance": 999.4492757332084,
-  "positions": {},
+  "balance": 949.3992757332085,
+  "positions": {
+    "XRP/USDT": {
+      "entry": 0.75671817,
+      "quantity": 33.037398850882624,
+      "cost": 25.0,
+      "entry_fee": 0.025,
+      "stop": 0.7551249557142857,
+      "target": 0.7590548842857142,
+      "entry_candle": 1796460060000,
+      "last_checked_candle": 1796460060000,
+      "opened": "2026-12-05T08:43:46.656496+00:00"
+    },
+    "BTC/USDT": {
+      "entry": 45231.804599999996,
+      "quantity": 0.0005527084364880724,
+      "cost": 25.0,
+      "entry_fee": 0.025,
+      "stop": 45135.558171428565,
+      "target": 45372.96602857143,
+      "entry_candle": 1796460060000,
+      "last_checked_candle": 1796460060000,
+      "opened": "2026-12-05T08:43:46.656844+00:00"
+    }
+  },
   "daily_profit": 0.4269899784400386,
   "daily_date": "2026-12-05"
 }
