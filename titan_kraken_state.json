@@ -1,20 +1,8 @@
 {
   "version": 4,
   "exchange": "kraken",
-  "balance": 974.5199942702104,
-  "positions": {
-    "ADA/USDT": {
-      "entry": 0.12233513699999998,
-      "quantity": 204.35666001665575,
-      "cost": 25.0,
-      "entry_fee": 0.025,
-      "stop": 0.12217227985714284,
-      "target": 0.12257399414285712,
-      "entry_candle": 1796452200000,
-      "last_checked_candle": 1796452200000,
-      "opened": "2026-12-05T06:31:43.783797+00:00"
-    }
-  },
-  "daily_profit": 0.5227085154419903,
+  "balance": 999.4492757332084,
+  "positions": {},
+  "daily_profit": 0.4269899784400386,
   "daily_date": "2026-12-05"
 }
