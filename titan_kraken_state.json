@@ -1,20 +1,8 @@
 {
   "version": 4,
   "exchange": "kraken",
-  "balance": 973.3350462790636,
-  "positions": {
-    "LINK/USDT": {
-      "entry": 7.284610485,
-      "quantity": 3.43189248779717,
-      "cost": 25.0,
-      "entry_fee": 0.025,
-      "stop": 7.271116913571428,
-      "target": 7.3044010564285715,
-      "entry_candle": 1796515140000,
-      "last_checked_candle": 1796515140000,
-      "opened": "2026-12-06T00:01:15.408419+00:00"
-    }
-  },
-  "daily_profit": 0.0,
+  "balance": 998.365376047768,
+  "positions": {},
+  "daily_profit": 0.005329768704362435,
   "daily_date": "2026-12-06"
 }
