@@ -1,8 +1,31 @@
 {
   "version": 4,
   "exchange": "kraken",
-  "balance": 995.4153281645252,
-  "positions": {},
+  "balance": 945.3653281645253,
+  "positions": {
+    "ALGO/USDT": {
+      "entry": 0.09574784999999998,
+      "quantity": 261.1024686193999,
+      "cost": 25.0,
+      "entry_fee": 0.025,
+      "stop": 0.09544999285714284,
+      "target": 0.09618470714285712,
+      "entry_candle": 1796924220000,
+      "last_checked_candle": 1796924220000,
+      "opened": "2026-12-10T17:38:29.894217+00:00"
+    },
+    "XMR/USDT": {
+      "entry": 339.26955,
+      "quantity": 0.07368772116448412,
+      "cost": 25.0,
+      "entry_fee": 0.025,
+      "stop": 338.80562142857144,
+      "target": 339.9499785714285,
+      "entry_candle": 1796924160000,
+      "last_checked_candle": 1796924160000,
+      "opened": "2026-12-10T17:38:29.894688+00:00"
+    }
+  },
   "daily_profit": -0.09632948895029045,
   "daily_date": "2026-12-10"
 }
