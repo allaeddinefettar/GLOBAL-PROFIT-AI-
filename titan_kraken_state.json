@@ -1,20 +1,8 @@
 {
   "version": 4,
   "exchange": "kraken",
-  "balance": 970.0873570871809,
-  "positions": {
-    "LTC/USDT": {
-      "entry": 40.27836912,
-      "quantity": 0.6206805425889597,
-      "cost": 25.0,
-      "entry_fee": 0.025,
-      "stop": 40.18740912,
-      "target": 40.411777119999996,
-      "entry_candle": 1797013740000,
-      "last_checked_candle": 1797013740000,
-      "opened": "2026-12-11T18:30:44.910386+00:00"
-    }
-  },
-  "daily_profit": -0.2577549385473553,
+  "balance": 995.1325491727837,
+  "positions": {},
+  "daily_profit": -0.23756285294451304,
   "daily_date": "2026-12-11"
 }
