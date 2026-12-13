@@ -1,8 +1,20 @@
 {
   "version": 4,
   "exchange": "kraken",
-  "balance": 994.7270408977128,
-  "positions": {},
+  "balance": 969.7020408977128,
+  "positions": {
+    "BTC/USDT": {
+      "entry": 47941.958999999995,
+      "quantity": 0.0005214638809398674,
+      "cost": 25.0,
+      "entry_fee": 0.025,
+      "stop": 47881.47685714286,
+      "target": 48030.66614285714,
+      "entry_candle": 1797172860000,
+      "last_checked_candle": 1797172860000,
+      "opened": "2026-12-13T14:42:35.909510+00:00"
+    }
+  },
   "daily_profit": -0.08327843272508487,
   "daily_date": "2026-12-13"
 }
