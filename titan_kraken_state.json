@@ -1,20 +1,8 @@
 {
   "version": 4,
   "exchange": "kraken",
-  "balance": 969.0911478613757,
-  "positions": {
-    "XMR/USDT": {
-      "entry": 370.57519499999995,
-      "quantity": 0.0674626913439255,
-      "cost": 25.0,
-      "entry_fee": 0.025,
-      "stop": 365.77090928571425,
-      "target": 377.62148071428567,
-      "entry_candle": 1797209160000,
-      "last_checked_candle": 1797209160000,
-      "opened": "2026-12-14T00:47:52.861489+00:00"
-    }
-  },
-  "daily_profit": -0.4826050090941024,
+  "balance": 993.7300363201163,
+  "positions": {},
+  "daily_profit": -0.8687165503535994,
   "daily_date": "2026-12-14"
 }
