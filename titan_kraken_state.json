@@ -1,20 +1,20 @@
 {
   "version": 4,
   "exchange": "kraken",
-  "balance": 967.7287244760083,
+  "balance": 967.7183011317894,
   "positions": {
-    "SOL/USDT": {
-      "entry": 54.24711,
-      "quantity": 0.4608540436532011,
+    "XRP/USDT": {
+      "entry": 0.734777205,
+      "quantity": 34.023918855784316,
       "cost": 25.0,
       "entry_fee": 0.025,
-      "stop": 54.169967142857146,
-      "target": 54.360252857142854,
-      "entry_candle": 1797458880000,
-      "last_checked_candle": 1797458880000,
-      "opened": "2026-12-16T22:10:23.894493+00:00"
+      "stop": 0.733832205,
+      "target": 0.736163205,
+      "entry_candle": 1797461100000,
+      "last_checked_candle": 1797461100000,
+      "opened": "2026-12-16T22:47:19.189228+00:00"
     }
   },
-  "daily_profit": -0.20440516816058288,
+  "daily_profit": -0.2148285123794842,
   "daily_date": "2026-12-16"
 }
