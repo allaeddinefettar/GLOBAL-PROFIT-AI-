@@ -132,3 +132,4 @@
 {"exchange": "kraken", "symbol": "LTC/USDT", "entry": 41.13333639, "exit": 40.971832725555, "quantity": 0.6077795334413426, "profit_usdt": -0.14806, "reason": "STOP LOSS", "time": "2026-12-17T15:41:32.640347+00:00", "mode": "PAPER"}
 {"exchange": "kraken", "symbol": "LTC/USDT", "entry": 41.338148745, "exit": 41.449130954913215, "quantity": 0.6047682530298081, "profit_usdt": 0.017051, "reason": "TAKE PROFIT", "time": "2026-12-17T16:23:17.275600+00:00", "mode": "PAPER"}
 {"exchange": "kraken", "symbol": "ALGO/USDT", "entry": 0.1014507, "exit": 0.10159787565000002, "quantity": 246.4251109159424, "profit_usdt": -0.013768, "reason": "TAKE PROFIT", "time": "2026-12-17T16:23:17.276175+00:00", "mode": "PAPER"}
+{"exchange": "kraken", "symbol": "BTC/USDT", "entry": 45643.51035, "exit": 45565.441232325, "quantity": 0.0005477229908106751, "profit_usdt": -0.092717, "reason": "STOP LOSS", "time": "2026-12-17T17:10:19.293426+00:00", "mode": "PAPER"}
