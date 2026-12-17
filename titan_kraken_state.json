@@ -1,20 +1,8 @@
 {
   "version": 4,
   "exchange": "kraken",
-  "balance": 967.6977469956304,
-  "positions": {
-    "ETH/USDT": {
-      "entry": 1392.35583,
-      "quantity": 0.017955180321972724,
-      "cost": 25.0,
-      "entry_fee": 0.025,
-      "stop": 1390.0340442857143,
-      "target": 1395.7611157142858,
-      "entry_candle": 1797471540000,
-      "last_checked_candle": 1797471540000,
-      "opened": "2026-12-17T01:41:07.203189+00:00"
-    }
-  },
-  "daily_profit": 0.0740377543310629,
+  "balance": 992.7213103314709,
+  "positions": {},
+  "daily_profit": 0.07260109017158739,
   "daily_date": "2026-12-17"
 }
