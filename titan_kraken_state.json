@@ -1,8 +1,20 @@
 {
   "version": 4,
   "exchange": "kraken",
-  "balance": 991.716554472207,
-  "positions": {},
+  "balance": 966.691554472207,
+  "positions": {
+    "ALGO/USDT": {
+      "entry": 0.10303149,
+      "quantity": 242.6442634188829,
+      "cost": 25.0,
+      "entry_fee": 0.025,
+      "stop": 0.10279470428571429,
+      "target": 0.10337877571428572,
+      "entry_candle": 1797531660000,
+      "last_checked_candle": 1797531660000,
+      "opened": "2026-12-17T18:22:20.989399+00:00"
+    }
+  },
   "daily_profit": -0.932154769092712,
   "daily_date": "2026-12-17"
 }
