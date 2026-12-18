@@ -1,20 +1,8 @@
 {
   "version": 4,
   "exchange": "kraken",
-  "balance": 966.0487160227418,
-  "positions": {
-    "SOL/USDT": {
-      "entry": 58.249109999999995,
-      "quantity": 0.4291911069542522,
-      "cost": 25.0,
-      "entry_fee": 0.025,
-      "stop": 58.16125285714285,
-      "target": 58.37796714285714,
-      "entry_candle": 1797631980000,
-      "last_checked_candle": 1797631980000,
-      "opened": "2026-12-18T22:14:34.385924+00:00"
-    }
-  },
-  "daily_profit": -0.5591640654307035,
+  "balance": 990.9735775607479,
+  "positions": {},
+  "daily_profit": -0.6593025274245555,
   "daily_date": "2026-12-18"
 }
