@@ -160,3 +160,4 @@
 {"exchange": "kraken", "symbol": "XMR/USDT", "entry": 369.75478499999997, "exit": 368.5000856432142, "quantity": 0.06761237721372558, "profit_usdt": -0.134748, "reason": "STOP LOSS", "time": "2026-12-19T05:12:50.240452+00:00", "mode": "PAPER"}
 {"exchange": "kraken", "symbol": "SOL/USDT", "entry": 60.31014, "exit": 60.18895903714285, "quantity": 0.4145239921512369, "profit_usdt": -0.100182, "reason": "STOP LOSS", "time": "2026-12-19T06:28:25.545687+00:00", "mode": "PAPER"}
 {"exchange": "kraken", "symbol": "ETH/USDT", "entry": 1569.1241699999998, "exit": 1564.8795530935713, "quantity": 0.01593245485473594, "profit_usdt": -0.11756, "reason": "STOP LOSS", "time": "2026-12-19T06:28:25.546259+00:00", "mode": "PAPER"}
+{"exchange": "kraken", "symbol": "ETH/USDT", "entry": 1585.69245, "exit": 1582.950578775, "quantity": 0.01576598286761093, "profit_usdt": -0.093185, "reason": "STOP LOSS", "time": "2026-12-19T08:54:01.979817+00:00", "mode": "PAPER"}
